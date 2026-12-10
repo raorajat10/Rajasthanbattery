@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { CtaBand, PageHero, SectionHead } from "@/components/site/ui";
 import { SHOP } from "@/lib/data";
+import { IMG } from "@/lib/media";
+import EnergyGallery from "@/components/site/EnergyGallery";
 
 export const metadata: Metadata = { title: "About us", description: "Rajasthan Battery House, Jaipur. Selling and fitting batteries since 2003." };
 
@@ -9,7 +11,7 @@ export default function AboutPage() {
   const years = new Date().getFullYear() - SHOP.since;
   return (
     <main className="field">
-      <PageHero eyebrow={`Since ${SHOP.since}`} title={`${years} years of keeping Jaipur powered.`} text="What started as a single counter is now the battery house families, drivers and shopkeepers come back to, because the advice is straight and the stock is genuine." />
+      <PageHero eyebrow={`Since ${SHOP.since}`} title={`${years} years of keeping Jaipur powered.`} text="What started as a single counter is now the battery house families, drivers and shopkeepers come back to, because the advice is straight and the stock is genuine." photo={IMG.hawaMahal} />
       <section className="mx-auto grid max-w-[1240px] items-center gap-12 px-5 py-20 lg:grid-cols-2">
         <div className="grid place-items-center glass rounded-[32px] p-10">
           <Image src="/logo.png" alt="Rajasthan Battery House logo" width={1268} height={662} className="w-full max-w-[460px]" />
@@ -35,6 +37,7 @@ export default function AboutPage() {
           ))}
         </div>
       </section>
+      <EnergyGallery eyebrow="What we power" title="From a scooter to a rooftop, across Jaipur." />
       <CtaBand />
     </main>
   );

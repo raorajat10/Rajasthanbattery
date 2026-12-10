@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/site/ui";
+import { IMG } from "@/lib/media";
 import { brands, categories, products } from "@/lib/data";
 
 export const metadata: Metadata = { title: "Brands", description: "Authorised dealer in Jaipur for Amaron, Exide, Bosch, Luminous and Microtek." };
@@ -8,7 +9,7 @@ export const metadata: Metadata = { title: "Brands", description: "Authorised de
 export default function BrandsPage() {
   return (
     <main className="field">
-      <PageHero eyebrow="Authorised dealer" title="Five brands we trust enough to put our name behind." text="We sell only new, genuine stock with the brand's own warranty. Here is what we carry from each." />
+      <PageHero eyebrow="Authorised dealer" title="Five brands we trust enough to put our name behind." text="We sell only new, genuine stock with the brand's own warranty. Here is what we carry from each." photo={IMG.batteryCables} />
       <section className="mx-auto grid max-w-[1180px] gap-5 px-6 py-20">
         {brands.map((b) => {
           const items = products.filter((p) => p.brand === b.name);

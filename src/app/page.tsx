@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, BatteryCharging, Bike, Car, Leaf, Truck, Zap } from "lucide-react";
 import Hero from "@/components/home/Hero";
 import SolarSection from "@/components/home/SolarSection";
+import ScrollZoom from "@/components/home/ScrollZoom";
+import { categoryPhoto } from "@/lib/media";
 import { CtaBand, ProductCard, SectionHead } from "@/components/site/ui";
 // Magic UI · Marquee, Number Ticker
 import { Marquee } from "@/components/ui/magicui/marquee";
@@ -41,16 +44,20 @@ export default function Home() {
             const count = products.filter((p) => p.category === c.key).length;
             return (
               <Link key={c.key} href={`/batteries/?cat=${c.key}`} className="group block rounded-3xl">
-                <SpotlightCard theme="light" spotlightColor="#1f4fa8" intensity={0.5} borderGlow={0.8} className="h-full p-7 transition-transform duration-300 group-hover:-translate-y-0.5">
-                  <div className="flex items-start justify-between">
-                    <span className="grid size-11 place-items-center rounded-2xl bg-field"><Icon className="size-5 text-ink/70" aria-hidden /></span>
-                    <span className="text-[13px] text-mute">{count} models</span>
+                <SpotlightCard theme="light" spotlightColor="#1f4fa8" intensity={0.5} borderGlow={0.8} className="h-full p-2 transition-transform duration-300 group-hover:-translate-y-0.5">
+                  <div className="relative h-44 overflow-hidden rounded-[20px] bg-navy">
+                    <Image src={categoryPhoto[c.key].sm} alt={categoryPhoto[c.key].alt} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]" style={{ objectPosition: categoryPhoto[c.key].pos }} />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,.55)] to-transparent" />
+                    <span className="absolute top-3 left-3 grid size-10 place-items-center rounded-2xl bg-white/90 backdrop-blur"><Icon className="size-5 text-ink/70" aria-hidden /></span>
+                    <span className="absolute top-3 right-3 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-medium text-mute">{count} {count === 1 ? "model" : "models"}</span>
                   </div>
-                  <h3 className="font-display mt-10 text-[22px] font-semibold">{c.name}</h3>
+                  <div className="px-5 pt-5 pb-6">
+                  <h3 className="font-display text-[22px] font-semibold">{c.name}</h3>
                   <p className="mt-1.5 text-[15px] leading-relaxed text-mute">{c.blurb}</p>
                   <p className="mt-5 inline-flex items-center gap-1.5 text-[14px] font-medium text-blue">
                     View range <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
                   </p>
+                  </div>
                 </SpotlightCard>
               </Link>
             );
@@ -58,7 +65,9 @@ export default function Home() {
         </div>
       </section>
 
-      <SolarSection />
+      <ScrollZoom />
+
+      <div className="pt-28"><SolarSection /></div>
 
       {/* featured models */}
       <section className="mx-auto max-w-[1180px] px-6 py-28">

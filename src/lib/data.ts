@@ -51,6 +51,10 @@ export type Product = {
   highlights: string[];
   specs: [string, string][];
   shape: "car" | "bike" | "tubular" | "inverter" | "lithium" | "truck";
+  /** Official product packshot for this exact model, e.g. "/products/exide-invamaster-imtt1500.png". Falls back to a category photo. */
+  image?: string;
+  /** True when the packshot shows the brand's range / a sibling size, not this exact model. */
+  imageIsRange?: boolean;
 };
 
 export const products: Product[] = [
@@ -60,35 +64,35 @@ export const products: Product[] = [
     capacity: "35 Ah", tech: "Maintenance-free, calcium alloy", warranty: "Up to 66 months*", fits: "Alto, WagonR, Swift, i10, Kwid",
     highlights: ["Zero maintenance, no water top-up", "Silver-calcium grids resist heat", "Strong cranking for city traffic"],
     specs: [["Capacity", "35 Ah"], ["Voltage", "12 V"], ["Terminal layout", "Left positive (L)"], ["Type", "Sealed MF"]],
-    shape: "car",
+    shape: "car", image: "/products/amaron-pro-38b20l.webp", imageIsRange: true,
   },
   {
     slug: "amaron-pro-din65", brand: "Amaron", model: "Pro DIN65", series: "Amaron Pro", category: "car",
     capacity: "65 Ah", tech: "Maintenance-free, DIN size", warranty: "Up to 72 months*", fits: "Creta, Seltos, Polo, Vento, Rapid",
     highlights: ["European DIN footprint", "Higher cold cranking current", "Built for cars with more electronics"],
     specs: [["Capacity", "65 Ah"], ["Voltage", "12 V"], ["Size", "DIN 65"], ["Type", "Sealed MF"]],
-    shape: "car",
+    shape: "car", image: "/products/amaron-pro-din65.webp", imageIsRange: true,
   },
   {
     slug: "exide-mileage-ml38b20l", brand: "Exide", model: "Mileage ML38B20L", series: "Exide Mileage", category: "car",
     capacity: "35 Ah", tech: "Maintenance-free", warranty: "Up to 55 months*", fits: "Alto, Celerio, Santro, i10, Kwid",
     highlights: ["Value pick for small cars", "Low self-discharge if the car stands", "Ready to fit, factory charged"],
     specs: [["Capacity", "35 Ah"], ["Voltage", "12 V"], ["Terminal layout", "Left positive (L)"], ["Type", "Sealed MF"]],
-    shape: "car",
+    shape: "car", image: "/products/exide-mileage-ml38b20l.webp",
   },
   {
     slug: "exide-matrix-mt40b20l", brand: "Exide", model: "Matrix MT40B20L", series: "Exide Matrix", category: "car",
     capacity: "35 Ah", tech: "Maintenance-free, high cranking", warranty: "Up to 72 months*", fits: "Swift, Baleno, Dzire, i20, Amaze",
     highlights: ["Premium Exide car range", "Long warranty for daily drivers", "Handles heavy AC and music loads"],
     specs: [["Capacity", "35 Ah"], ["Voltage", "12 V"], ["Terminal layout", "Left positive (L)"], ["Type", "Sealed MF"]],
-    shape: "car",
+    shape: "car", image: "/products/exide-matrix-mt40b20l.webp",
   },
   {
     slug: "bosch-s5-din74", brand: "Bosch", model: "S5 DIN74", series: "Bosch S5", category: "car",
     capacity: "74 Ah", tech: "Maintenance-free, premium", warranty: "Up to 72 months*", fits: "XUV700, Hector, Innova Crysta, Fortuner (per spec)",
     highlights: ["German engineering, high cold cranking", "Suited to SUVs and diesels", "Spill-proof labyrinth lid"],
     specs: [["Capacity", "74 Ah"], ["Voltage", "12 V"], ["Size", "DIN 74"], ["Type", "Sealed MF"]],
-    shape: "car",
+    shape: "car", image: "/products/bosch-s5-din74.webp", imageIsRange: true,
   },
   // ---- Two-wheeler
   {
@@ -96,21 +100,21 @@ export const products: Product[] = [
     capacity: "5 Ah", tech: "VRLA, maintenance-free", warranty: "Up to 48 months*", fits: "Splendor, Activa, Jupiter, Pulsar 150",
     highlights: ["Factory charged, fit and go", "No acid top-up ever", "Compact for scooters"],
     specs: [["Capacity", "5 Ah"], ["Voltage", "12 V"], ["Type", "VRLA MF"]],
-    shape: "bike",
+    shape: "bike", image: "/products/exide-xplore-xltz5.webp", imageIsRange: true,
   },
   {
     slug: "amaron-pro-bike-rider-etz5l", brand: "Amaron", model: "Pro Bike Rider ETZ5L", series: "Amaron Pro Bike Rider", category: "bike",
     capacity: "5 Ah", tech: "VRLA, maintenance-free", warranty: "Up to 48 months*", fits: "Most 100–150 cc bikes and scooters",
     highlights: ["Strong self-start on cold mornings", "Vibration resistant", "Zero maintenance"],
     specs: [["Capacity", "5 Ah"], ["Voltage", "12 V"], ["Type", "VRLA MF"]],
-    shape: "bike",
+    shape: "bike", image: "/products/amaron-pro-bike-rider-etz5l.webp", imageIsRange: true,
   },
   {
     slug: "exide-xplore-xltz9", brand: "Exide", model: "Xplore XLTZ9", series: "Exide Xplore", category: "bike",
     capacity: "9 Ah", tech: "VRLA, maintenance-free", warranty: "Up to 48 months*", fits: "Royal Enfield, KTM, Dominar",
     highlights: ["For big bikes with more electronics", "High cranking current", "Sealed and spill-proof"],
     specs: [["Capacity", "9 Ah"], ["Voltage", "12 V"], ["Type", "VRLA MF"]],
-    shape: "bike",
+    shape: "bike", image: "/products/exide-xplore-xltz9.webp",
   },
   // ---- Inverter batteries
   {
@@ -118,28 +122,28 @@ export const products: Product[] = [
     capacity: "150 Ah", tech: "Tall tubular", warranty: "Up to 60 months*", fits: "850 to 1450 VA home inverters",
     highlights: ["Tall tubular plates for deep, long backup", "Low water loss, long top-up interval", "Best seller for 2–3 BHK homes"],
     specs: [["Capacity", "150 Ah"], ["Voltage", "12 V"], ["Plate", "Tall tubular"], ["Electrolyte", "~18 L"]],
-    shape: "tubular",
+    shape: "tubular", image: "/products/exide-invamaster-imtt1500.webp", imageIsRange: true,
   },
   {
     slug: "luminous-red-charge-rc18000", brand: "Luminous", model: "Red Charge RC 18000", series: "Luminous Red Charge", category: "inverter-battery",
     capacity: "150 Ah", tech: "Tall tubular", warranty: "Up to 60 months*", fits: "900 to 1500 VA home inverters",
     highlights: ["Thick tubular plates for frequent cuts", "Fast recharge between outages", "Water level indicator"],
     specs: [["Capacity", "150 Ah"], ["Voltage", "12 V"], ["Plate", "Tall tubular"]],
-    shape: "tubular",
+    shape: "tubular", image: "/products/luminous-red-charge-rc18000.webp",
   },
   {
     slug: "luminous-red-charge-rc25000", brand: "Luminous", model: "Red Charge RC 25000", series: "Luminous Red Charge", category: "inverter-battery",
     capacity: "200 Ah", tech: "Tall tubular", warranty: "Up to 60 months*", fits: "1100 to 2000 VA inverters, bigger homes and shops",
     highlights: ["Extra backup for coolers and fridge", "Pairs well for 24 V systems", "Robust in Rajasthan heat"],
     specs: [["Capacity", "200 Ah"], ["Voltage", "12 V"], ["Plate", "Tall tubular"]],
-    shape: "tubular",
+    shape: "tubular", image: "/products/luminous-red-charge-rc25000.webp",
   },
   {
     slug: "amaron-current-tall-tubular-150", brand: "Amaron", model: "Current Tall Tubular 150", series: "Amaron Current", category: "inverter-battery",
     capacity: "150 Ah", tech: "Tall tubular", warranty: "Up to 60 months*", fits: "850 to 1450 VA home inverters",
     highlights: ["Low maintenance tubular design", "Consistent backup over the years", "Amaron service-backed warranty"],
     specs: [["Capacity", "150 Ah"], ["Voltage", "12 V"], ["Plate", "Tall tubular"]],
-    shape: "tubular",
+    shape: "tubular", image: "/products/amaron-current-tall-tubular-150.webp", imageIsRange: true,
   },
   // ---- Inverters
   {
@@ -147,14 +151,14 @@ export const products: Product[] = [
     capacity: "900 VA · 12 V", tech: "Pure sine wave home UPS", warranty: "24 months*", fits: "1 battery, 2–3 BHK essentials",
     highlights: ["Pure sine wave: quiet fans, safe for electronics", "Display shows backup time and charge", "Works with tubular and flat plate"],
     specs: [["Rating", "900 VA"], ["System", "12 V, single battery"], ["Waveform", "Pure sine wave"]],
-    shape: "inverter",
+    shape: "inverter", image: "/products/luminous-zelio-plus-1100.webp",
   },
   {
     slug: "luminous-zelio-plus-1700", brand: "Luminous", model: "Zelio+ 1700", series: "Luminous Zelio+", category: "inverter",
     capacity: "1500 VA · 24 V", tech: "Pure sine wave home UPS", warranty: "24 months*", fits: "2 batteries, larger homes, fridge + cooler",
     highlights: ["Runs heavier loads on 24 V", "Smart charging for longer battery life", "Low noise operation"],
     specs: [["Rating", "1500 VA"], ["System", "24 V, two batteries"], ["Waveform", "Pure sine wave"]],
-    shape: "inverter",
+    shape: "inverter", image: "/products/luminous-zelio-plus-1700.webp",
   },
   {
     slug: "microtek-sebz-1100", brand: "Microtek", model: "UPS SEBz 1100", series: "Microtek SEBz", category: "inverter",
@@ -169,7 +173,7 @@ export const products: Product[] = [
     capacity: "1100 VA · built-in lithium", tech: "Lithium-ion, all-in-one", warranty: "Up to 60 months*", fits: "Apartments, offices, no space for a tall battery",
     highlights: ["Inverter and battery in one slim unit", "Charges much faster than lead-acid", "No water, no fumes, wall-friendly"],
     specs: [["Rating", "1100 VA"], ["Chemistry", "Lithium-ion"], ["Maintenance", "Zero"]],
-    shape: "lithium",
+    shape: "lithium", image: "/products/luminous-li-on-1250.webp",
   },
   // ---- Commercial
   {
@@ -177,7 +181,7 @@ export const products: Product[] = [
     capacity: "150 Ah", tech: "Heavy-duty flat plate", warranty: "Up to 24 months*", fits: "Trucks, buses, gensets",
     highlights: ["Built for long-haul vibration", "High reserve capacity", "Low water loss"],
     specs: [["Capacity", "150 Ah"], ["Voltage", "12 V"], ["Use", "Commercial vehicle"]],
-    shape: "truck",
+    shape: "truck", image: "/products/exide-xpress-heavy-duty-xp1500.webp",
   },
   {
     slug: "amaron-hi-life-pro-tractor-88ah", brand: "Amaron", model: "Hi-Life Pro Tractor 88 Ah", series: "Amaron Hi-Life Pro", category: "commercial",

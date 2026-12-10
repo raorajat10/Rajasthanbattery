@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import Catalogue from "@/components/site/Catalogue";
 import { CtaBand, PageHero } from "@/components/site/ui";
+import { IMG } from "@/lib/media";
 
 export const metadata: Metadata = {
   title: "Batteries & inverters",
@@ -15,6 +16,7 @@ export default function BatteriesPage() {
         eyebrow="Catalogue"
         title="Find the right battery in a minute."
         text="Filter by what you need to power, then WhatsApp us the model. We confirm stock, today's price and your old battery's exchange value."
+        photo={IMG.jumpstart}
       />
       <Suspense fallback={<div className="h-96" />}>
         <Catalogue />

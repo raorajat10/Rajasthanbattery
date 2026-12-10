@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Check, ChevronRight, MessageCircle, Phone, Recycle, ShieldCheck, Truck } from "lucide-react";
-import BatteryArt from "@/components/site/BatteryArt";
+import Image from "next/image";
+import { categoryPhoto } from "@/lib/media";
 import { ProductCard } from "@/components/site/ui";
 import { SHOP, categories, products, waLink } from "@/lib/data";
 
@@ -21,6 +22,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const p = products.find((x) => x.slug === slug);
   if (!p) notFound();
   const cat = categories.find((c) => c.key === p.category)!;
+  const photo = categoryPhoto[p.category];
   const related = products.filter((x) => x.category === p.category && x.slug !== p.slug).slice(0, 3);
   const msg = `Namaste, I'm interested in ${p.brand} ${p.model} (${p.capacity}). Please share price with exchange and availability.`;
 
@@ -35,10 +37,24 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         </nav>
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[1.1fr_1fr]">
-          <div className="relative grid min-h-[420px] place-items-center overflow-hidden glass rounded-[32px]">
-            <div aria-hidden className="absolute top-10 right-10 size-48 rounded-full bg-sun/30 blur-[60px]" />
-            <div aria-hidden className="absolute bottom-0 left-0 size-56 rounded-full bg-blue/15 blur-[70px]" />
-            <BatteryArt product={p} className="relative w-[78%] max-w-[520px]" />
+          <div className="glass relative min-h-[420px] overflow-hidden rounded-[32px] p-2">
+            <div className="relative size-full min-h-[404px] overflow-hidden rounded-[26px] bg-navy">
+              {p.image ? (
+                <div className="absolute inset-0 bg-gradient-to-b from-white to-field">
+                  <Image src={p.image} alt={`${p.brand} ${p.model}`} fill priority sizes="(min-width:1024px) 620px, 100vw" className="object-contain p-10 pb-28 mix-blend-multiply" />
+                </div>
+              ) : (
+                <>
+                  <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width:1024px) 620px, 100vw" className="kenburns object-cover" style={{ objectPosition: photo.pos }} />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,.8)] via-transparent to-transparent" />
+                </>
+              )}
+              <div className="glass-dark absolute bottom-5 left-5 rounded-2xl px-5 py-4 text-white">
+                <p className="text-[12px] tracking-wide text-white/60 uppercase">{p.brand} · {cat.name}</p>
+                <p className="font-display text-[28px] leading-tight font-semibold">{p.capacity}</p>
+              </div>
+              {(!p.image || p.imageIsRange) && <p className={`absolute right-5 bottom-5 max-w-[20ch] text-right text-[11px] ${p.image ? "text-mute" : "text-white/50"}`}>{p.image ? `${p.series} range photo. Label on your unit may differ.` : "Representative photo. Unit in stock may differ."}</p>}
+            </div>
           </div>
 
           <div className="grid content-start gap-6">

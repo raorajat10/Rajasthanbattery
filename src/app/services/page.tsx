@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Activity, Truck, Recycle, FileCheck2, Gauge, Sun } from "lucide-react";
 import { CtaBand, PageHero, SectionHead } from "@/components/site/ui";
 import { services } from "@/lib/data";
+import { IMG } from "@/lib/media";
+import EnergyGallery from "@/components/site/EnergyGallery";
 
 export const metadata: Metadata = { title: "Services", description: "Free battery check, doorstep fitting, old battery exchange and warranty claim help in Jaipur." };
 
@@ -16,7 +18,7 @@ const steps = [
 export default function ServicesPage() {
   return (
     <main className="field">
-      <PageHero eyebrow="Services" title="More than a counter that sells batteries." text="Twenty-plus years of fitting batteries in Jaipur means we test, size, fit and follow up, not just hand over a box." />
+      <PageHero eyebrow="Services" title="More than a counter that sells batteries." text="Twenty-plus years of fitting batteries in Jaipur means we test, size, fit and follow up, not just hand over a box." photo={IMG.truckNight} />
       <section className="mx-auto grid max-w-[1180px] gap-5 px-6 py-20 sm:grid-cols-2 lg:grid-cols-3">
         {services.map((s, i) => {
           const I = icons[i];
@@ -43,6 +45,7 @@ export default function ServicesPage() {
           </ol>
         </div>
       </section>
+      <EnergyGallery />
       <CtaBand title="Battery acting up? Bring it in for a free check." msg="Namaste, my battery has a problem. Can I bring it for a check?" />
     </main>
   );

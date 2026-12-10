@@ -93,6 +93,10 @@ body {
   mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
 }
 
+/* slow camera push on still photos */
+@keyframes kenburns { from { transform: scale(1.12) translate3d(1.5%, 1%, 0); } to { transform: scale(1) translate3d(0, 0, 0); } }
+.kenburns { animation: kenburns 14s cubic-bezier(.22,1,.36,1) both; }
+
 kbd { font-family: var(--font-geist-mono), ui-monospace, monospace; }
 :focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
 

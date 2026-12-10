@@ -2,7 +2,9 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowUpRight, MessageCircle, Phone } from "lucide-react";
-import BatteryArt from "./BatteryArt";
+import Image from "next/image";
+import { categoryPhoto, type Photo } from "@/lib/media";
+import ParallaxPhoto from "./ParallaxPhoto";
 // Aceternity UI · 3D Card Effect
 import { CardBody, CardContainer, CardItem } from "@/components/ui/aceternity/3d-card";
 // Magic UI · Shimmer Button, Border Beam
@@ -33,7 +35,7 @@ export function SectionHead({ eyebrow, title, text, light }: { eyebrow: string; 
   );
 }
 
-export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; title: string; text: string; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, text, photo, children }: { eyebrow: string; title: string; text: string; photo?: Photo; children?: React.ReactNode }) {
   return (
     <section className="field relative overflow-hidden pt-40 pb-16">
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
@@ -43,28 +45,47 @@ export function PageHero({ eyebrow, title, text, children }: { eyebrow: string; 
         <p className="max-w-[54ch] text-lg leading-relaxed text-mute">{text}</p>
         {children}
       </div>
+      {photo && (
+        <div className="relative mx-auto mt-14 max-w-[1240px] px-3 sm:px-6">
+          <ParallaxPhoto photo={photo} priority className="h-[280px] rounded-[36px] sm:h-[440px]">
+            <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,.35)] to-transparent" />
+          </ParallaxPhoto>
+        </div>
+      )}
     </section>
   );
 }
 
-/** Aceternity 3D card: the battery lifts toward the viewer on hover. */
+/** Aceternity 3D card: the photo lifts toward the viewer on hover. */
 export function ProductCard({ p, beam = false }: { p: Product; beam?: boolean }) {
   const cat = categories.find((c) => c.key === p.category)!;
+  const photo = categoryPhoto[p.category];
   return (
     <CardContainer containerClassName="py-0 block" className="block w-full">
       <CardBody className="glass relative h-auto w-full overflow-hidden rounded-[28px] p-2">
         {beam && <BorderBeam size={120} duration={9} colorFrom="#f7b500" colorTo="#e2231a" borderWidth={1.5} />}
         <Link href={`/batteries/${p.slug}/`} className="group block">
-          <div className="relative grid aspect-[5/4] place-items-center rounded-[22px] bg-gradient-to-b from-white to-field/80">
-            <CardItem translateZ={20} className="absolute top-4 left-4 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-medium text-mute shadow-sm">
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[22px] bg-navy">
+            {p.image ? (
+            <CardItem translateZ={70} className="absolute inset-0 size-full bg-gradient-to-b from-white to-field">
+              <Image src={p.image} alt={`${p.brand} ${p.model}`} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-contain px-8 pt-14 pb-6 mix-blend-multiply transition-transform duration-700 ease-out group-hover:scale-[1.05]" />
+            </CardItem>
+            ) : (
+            <CardItem translateZ={40} className="absolute inset-0 size-full">
+              <Image src={photo.sm} alt={photo.alt} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.06]" style={{ objectPosition: photo.pos }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,.7)] via-[rgba(6,10,22,.05)] to-transparent" />
+            </CardItem>
+            )}
+            <CardItem translateZ={60} className="absolute top-4 left-4 rounded-full bg-white/90 px-2.5 py-1 text-[12px] font-medium text-mute shadow-sm backdrop-blur">
               {cat.name}
             </CardItem>
-            <CardItem translateZ={20} className="absolute top-4 right-4 grid size-8 place-items-center rounded-full bg-white/90 shadow-sm">
+            <CardItem translateZ={60} className="absolute top-4 right-4 grid size-8 place-items-center rounded-full bg-white/90 shadow-sm">
               <ArrowUpRight className="size-4 text-ink/60 transition group-hover:text-ink" />
             </CardItem>
-            <CardItem translateZ={70} rotateX={6} className="w-[74%]">
-              <BatteryArt product={p} className="w-full drop-shadow-[0_24px_30px_rgba(11,13,18,.18)]" />
-            </CardItem>
+            {!p.image && <CardItem translateZ={80} className="absolute bottom-4 left-4 grid gap-0.5 text-white">
+              <span className="text-[12px] font-medium tracking-wide text-white/70 uppercase">{p.brand}</span>
+              <span className="font-display text-[26px] leading-none font-semibold">{p.capacity.split("·")[0].trim()}</span>
+            </CardItem>}
           </div>
           <CardItem translateZ={30} className="w-full px-4 pt-4 pb-4">
             <p className="text-[13px] font-medium text-red">{p.brand}</p>
