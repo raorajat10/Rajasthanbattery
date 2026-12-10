@@ -1,0 +1,103 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/* Rajasthan Battery House — minimal spatial system.
+   Neutral glass surfaces floating on a soft light field; the logo's red / blue / sun used sparingly as accents. */
+@theme inline {
+  --font-display: var(--font-geist);
+  --font-sans: var(--font-geist), var(--font-hind);
+  --font-hindi: var(--font-hind);
+
+  --color-red: #e2231a;
+  --color-red-deep: #b5130c;
+  --color-blue: #1f4fa8;
+  --color-blue-deep: #143780;
+  --color-sun: #f7b500;
+  --color-ink: #0b0d12;
+  --color-navy: #081229;
+  --color-field: #f3f4f7;
+  --color-paper: #f7f8fa;
+  --color-line: rgba(11, 13, 18, 0.08);
+  --color-mute: #6b7180;
+  --color-mute-dark: #a3a9b8;
+
+  /* shadcn tokens (Command, Dialog, Accordion) mapped onto the system */
+  --color-background: #ffffff;
+  --color-foreground: var(--color-ink);
+  --color-popover: rgba(255, 255, 255, 0.82);
+  --color-popover-foreground: var(--color-ink);
+  --color-muted-foreground: var(--color-mute);
+  --color-accent: rgba(31, 79, 168, 0.08);
+  --color-accent-foreground: var(--color-ink);
+  --color-border: var(--color-line);
+  --color-ring: var(--color-blue);
+
+  /* Magic UI: Marquee + Shimmer Button */
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-shimmer-slide: shimmer-slide var(--speed) ease-in-out infinite alternate;
+  --animate-spin-around: spin-around calc(var(--speed) * 2) infinite linear;
+}
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(calc(-100% - var(--gap))); } }
+@keyframes shimmer-slide { to { transform: translate(calc(100cqw - 100%), 0); } }
+@keyframes spin-around {
+  0% { transform: translateZ(0) rotate(0); }
+  15%, 35% { transform: translateZ(0) rotate(90deg); }
+  65%, 85% { transform: translateZ(0) rotate(270deg); }
+  100% { transform: translateZ(0) rotate(360deg); }
+}
+
+* { border-color: var(--color-line); }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--color-field);
+  color: var(--color-ink);
+  font-family: var(--font-geist), var(--font-hind), system-ui, sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.005em;
+}
+.font-display { font-family: var(--font-geist), system-ui, sans-serif; letter-spacing: -0.045em; }
+[lang="hi"] { font-family: var(--font-hind), system-ui, sans-serif; letter-spacing: 0; }
+
+/* Spatial glass: translucent fill, inner highlight, layered depth shadow (visionOS-style material) */
+.glass {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(28px) saturate(1.6);
+  -webkit-backdrop-filter: blur(28px) saturate(1.6);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 1px 2px rgba(11, 13, 18, 0.04),
+    0 24px 60px -24px rgba(11, 13, 18, 0.22);
+}
+.glass-dark {
+  background: rgba(14, 18, 30, 0.42);
+  backdrop-filter: blur(28px) saturate(1.5);
+  -webkit-backdrop-filter: blur(28px) saturate(1.5);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 30px 70px -30px rgba(0, 0, 0, 0.6);
+}
+.depth { box-shadow: 0 1px 2px rgba(11, 13, 18, 0.04), 0 18px 48px -24px rgba(11, 13, 18, 0.18); }
+
+/* soft light field behind light sections */
+.field {
+  background:
+    radial-gradient(60% 50% at 15% 0%, rgba(31, 79, 168, 0.08), transparent 70%),
+    radial-gradient(40% 40% at 90% 10%, rgba(247, 181, 0, 0.08), transparent 70%),
+    var(--color-field);
+}
+.dot-grid {
+  background-image: radial-gradient(rgba(11, 13, 18, 0.09) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(70% 60% at 50% 40%, #000, transparent);
+}
+
+kbd { font-family: var(--font-geist-mono), ui-monospace, monospace; }
+:focus-visible { outline: 2px solid var(--color-blue); outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+[cmdk-input]:focus-visible { outline: none; }
