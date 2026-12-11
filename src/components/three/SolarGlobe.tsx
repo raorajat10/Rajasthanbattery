@@ -2,6 +2,7 @@
 import { useMemo, useRef } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import { Environment, Float, Lightformer, Sparkles } from "@react-three/drei";
+import { useOnScreen } from "./useOnScreen";
 import * as THREE from "three";
 import { makePanelGlobeTexture } from "./textures";
 
@@ -54,19 +55,22 @@ function Globe() {
 }
 
 export default function SolarGlobe() {
+  const live = useOnScreen<HTMLDivElement>();
   return (
-    <Canvas camera={{ position: [0, 0, 6], fov: 38 }} dpr={[1, 1.75]} gl={{ alpha: true, antialias: true }}>
+    <div ref={live.ref} className="size-full">
+    <Canvas frameloop={live.on ? "always" : "never"} camera={{ position: [0, 0, 6], fov: 38 }} dpr={[1, 1.5]} gl={{ alpha: true, antialias: true }}>
       <ambientLight intensity={0.5} />
       <directionalLight position={[3, 4, 5]} intensity={1.6} />
       <Float speed={1.2} rotationIntensity={0.2} floatIntensity={0.6}>
         <Globe />
       </Float>
-      <Sparkles count={80} scale={[8, 6, 4]} size={3} speed={0.3} color="#ffd65c" />
+      <Sparkles count={50} scale={[8, 6, 4]} size={3} speed={0.3} color="#ffd65c" />
       <Environment resolution={256} frames={1}>
         <Lightformer form="rect" intensity={3} position={[0, 5, 2]} scale={[10, 3, 1]} />
         <Lightformer form="rect" intensity={2} color="#f7b500" position={[4, 2, 2]} scale={[3, 3, 1]} />
         <Lightformer form="ring" intensity={1.5} position={[-4, -1, 3]} scale={2} />
       </Environment>
     </Canvas>
+    </div>
   );
 }

@@ -15,9 +15,9 @@ export default function ScrollZoom() {
   const { scrollYProgress: p } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   // camera distance: frame grows from a card to full-bleed, the photo inside counter-zooms
-  const frameW = useTransform(p, [0, 0.6], reduce ? ["100%", "100%"] : ["46%", "100%"]);
-  const frameH = useTransform(p, [0, 0.6], reduce ? ["100%", "100%"] : ["52%", "100%"]);
-  const radius = useTransform(p, [0, 0.6], [reduce ? 0 : 40, 0]);
+  // the frame is always full-screen and revealed with a clip-path (paint only) instead of being resized (layout every frame)
+  const open = useTransform(p, [0, 0.6], reduce ? [0, 0] : [1, 0]);
+  const clip = useTransform(open, (k) => `inset(${24 * k}% ${27 * k}% round ${40 * k}px)`);
   const innerScale = useTransform(p, [0, 0.6, 1], reduce ? [1, 1, 1] : [1.45, 1.05, 1]);
   const shade = useTransform(p, [0.45, 0.75], [0, 0.55]);
 
@@ -47,7 +47,7 @@ export default function ScrollZoom() {
 
         {/* the camera frame */}
         <div className="absolute inset-0 z-10 grid place-items-center">
-          <motion.div style={{ width: frameW, height: frameH, borderRadius: radius }} className="relative overflow-hidden shadow-[0_60px_120px_-40px_rgba(0,0,0,.8)] will-change-[width,height]">
+          <motion.div style={{ clipPath: clip }} className="relative size-full overflow-hidden">
             <motion.div style={{ scale: innerScale }} className="absolute inset-0 will-change-transform">
               <Image src={IMG.jaipurNight.src} alt={IMG.jaipurNight.alt} fill sizes="100vw" className="object-cover" style={{ objectPosition: IMG.jaipurNight.pos }} />
             </motion.div>

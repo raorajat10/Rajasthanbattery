@@ -1,32 +1,30 @@
 "use client";
-import Image from "next/image";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { AnimatePresence, motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from "motion/react";
-import { ArrowRight, Phone } from "lucide-react";
+import { motion, useInView, useReducedMotion, useScroll, useTransform } from "motion/react";
+import { ArrowRight, Bike, Car, Phone, Truck } from "lucide-react";
 // Aceternity UI · Placeholders and Vanish Input
 import { PlaceholdersAndVanishInput } from "@/components/ui/aceternity/placeholders-and-vanish-input";
 import { GhostButton, PrimaryButton } from "@/components/site/ui";
 import { SHOP } from "@/lib/data";
-import { IMG, type Photo } from "@/lib/media";
+import type { VehicleKey } from "@/components/three/VehicleTrio";
 
-const kinds: { label: string; photo: Photo; href: string; spec: [string, string][] }[] = [
-  { label: "Inverter", photo: IMG.batteryTop, href: "/batteries/?cat=inverter-battery", spec: [["Capacity", "150–200 Ah"], ["Plate", "Tall tubular"], ["Backup", "4–8 h*"]] },
-  { label: "Car", photo: IMG.carBattery, href: "/batteries/?cat=car", spec: [["Capacity", "35–74 Ah"], ["Type", "Sealed MF"], ["Fitting", "Same day"]] },
-  { label: "Lithium", photo: IMG.homeBattery, href: "/batteries/?cat=lithium", spec: [["Rating", "1100 VA"], ["Chemistry", "Li-ion"], ["Upkeep", "Zero"]] },
+const VehicleTrio = dynamic(() => import("@/components/three/VehicleTrio"), { ssr: false });
+
+const stage: { key: VehicleKey; label: string; icon: React.ElementType; href: string }[] = [
+  { key: "car", label: "Car", icon: Car, href: "/batteries/?cat=car" },
+  { key: "truck", label: "Truck & tractor", icon: Truck, href: "/batteries/?cat=commercial" },
+  { key: "bike", label: "Bike", icon: Bike, href: "/batteries/?cat=bike" },
 ];
-
-const MLink = motion.create(Link);
 
 const up = (d = 0) => ({ initial: { opacity: 0, y: 24, filter: "blur(8px)" }, animate: { opacity: 1, y: 0, filter: "blur(0px)" }, transition: { duration: 0.9, delay: d, ease: [0.22, 1, 0.36, 1] as const } });
 
 export default function Hero() {
-  const [i, setI] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [active, setActive] = useState<VehicleKey | null>(null);
   const q = useRef("");
   const router = useRouter();
-  const cur = kinds[i];
   const reduce = useReducedMotion();
 
   // scroll camera: as the page scrolls, the video dollies in and the content drifts up and away
@@ -38,22 +36,20 @@ export default function Hero() {
   const stageY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -60]);
   const fade = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
-  // pointer tilt on the photo stage (spatial depth)
-  const mx = useMotionValue(0), my = useMotionValue(0);
-  const rx = useSpring(useTransform(my, [-0.5, 0.5], [7, -7]), { stiffness: 120, damping: 18 });
-  const ry = useSpring(useTransform(mx, [-0.5, 0.5], [-9, 9]), { stiffness: 120, damping: 18 });
-
+  // stop decoding the background video once the hero is scrolled away
+  const video = useRef<HTMLVideoElement>(null);
+  const heroInView = useInView(ref, { margin: "0px 0px -10% 0px" });
   useEffect(() => {
-    if (paused || reduce) return;
-    const t = setTimeout(() => setI((n) => (n + 1) % kinds.length), 5500);
-    return () => clearTimeout(t);
-  }, [i, paused, reduce]);
+    const v = video.current;
+    if (!v) return;
+    if (heroInView) v.play().catch(() => {}); else v.pause();
+  }, [heroInView]);
 
   return (
     <section ref={ref} className="relative isolate min-h-[100svh] overflow-hidden bg-navy text-white">
       {/* motionsites background video, on a scroll-driven camera */}
       <motion.div style={{ scale: camScale, y: camY }} className="absolute inset-0 -z-20 will-change-transform">
-        <video className="size-full object-cover" src="/hero.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden />
+        <video ref={video} className="size-full object-cover" src="/hero.mp4" autoPlay muted loop playsInline preload="auto" aria-hidden />
       </motion.div>
       <div className="absolute inset-0 -z-10 bg-[linear-gradient(105deg,rgba(6,10,22,.88)_0%,rgba(6,10,22,.6)_48%,rgba(6,10,22,.2)_100%)]" />
       <div className="absolute inset-x-0 bottom-0 -z-10 h-48 bg-gradient-to-t from-field to-transparent" />
@@ -85,64 +81,22 @@ export default function Hero() {
           </motion.div>
         </motion.div>
 
-        <motion.div {...up(0.2)} style={{ y: stageY }} className="relative [perspective:1400px]"
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => { setPaused(false); mx.set(0); my.set(0); }}
-          onMouseMove={(e) => { const r = e.currentTarget.getBoundingClientRect(); mx.set((e.clientX - r.left) / r.width - 0.5); my.set((e.clientY - r.top) / r.height - 0.5); }}
-        >
-          {/* HD photo stage */}
-          <MLink href={cur.href} style={{ rotateX: rx, rotateY: ry, transformStyle: "preserve-3d" }}
-            className="glass-dark relative block h-[400px] overflow-hidden rounded-[36px] p-2 sm:h-[520px]" aria-label={`View ${cur.label.toLowerCase()} batteries`}>
-            <div className="relative size-full overflow-hidden rounded-[30px] bg-navy">
-              <AnimatePresence initial={false}>
-                <motion.div key={cur.label} className="absolute inset-0"
-                  initial={{ opacity: 0, scale: 1.18, filter: "blur(12px)" }}
-                  animate={{ opacity: 1, scale: 1.04, filter: "blur(0px)" }}
-                  exit={{ opacity: 0, scale: 0.98, filter: "blur(8px)" }}
-                  transition={{ opacity: { duration: 0.9 }, filter: { duration: 0.9 }, scale: { duration: 6.5, ease: "easeOut" } }}>
-                  <Image src={cur.photo.src} alt={cur.photo.alt} fill priority={i === 0} sizes="(min-width:1024px) 560px, 100vw" className="object-cover" style={{ objectPosition: cur.photo.pos }} />
-                </motion.div>
-              </AnimatePresence>
-              <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,10,22,.75)] via-transparent to-transparent" />
-              {/* progress bars */}
-              <div className="absolute top-4 inset-x-4 flex gap-1.5">
-                {kinds.map((k, idx) => (
-                  <span key={k.label} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/25">
-                    {idx === i && (paused || reduce
-                      ? <span className="block h-full w-full bg-white" />
-                      : <motion.span key={i} className="block h-full bg-white" initial={{ width: "0%" }} animate={{ width: "100%" }} transition={{ duration: 5.5, ease: "linear" }} />)}
-                    {idx < i && <span className="block h-full w-full bg-white/80" />}
-                  </span>
-                ))}
-              </div>
-              <div className="absolute bottom-5 left-5" style={{ transform: "translateZ(40px)" }}>
-                <p className="text-[12px] tracking-wide text-white/60 uppercase">Shop by need</p>
-                <p className="font-display text-[30px] leading-tight font-semibold">{cur.label} batteries</p>
-              </div>
-            </div>
-          </MLink>
-
-          {/* floating spatial spec panel */}
-          <AnimatePresence mode="wait">
-            <motion.dl key={cur.label}
-              initial={{ opacity: 0, x: 16, filter: "blur(6px)" }} animate={{ opacity: 1, x: 0, filter: "blur(0px)" }} exit={{ opacity: 0, x: -10, filter: "blur(6px)" }}
-              transition={{ duration: 0.45 }}
-              className="glass-dark absolute top-14 -right-4 hidden w-44 gap-3 rounded-3xl p-4 text-[13px] sm:grid">
-              {cur.spec.map(([k, v]) => (
-                <div key={k}><dt className="text-white/50">{k}</dt><dd className="font-medium text-white">{v}</dd></div>
-              ))}
-            </motion.dl>
-          </AnimatePresence>
-
-          {/* segmented control with sliding thumb */}
-          <div role="radiogroup" aria-label="Battery type" className="glass-dark relative mx-auto mt-5 flex w-fit gap-1 rounded-full p-1">
-            {kinds.map((o, idx) => (
-              <button key={o.label} role="radio" aria-checked={i === idx} onClick={() => setI(idx)} className={`relative h-10 rounded-full px-5 text-[14px] font-medium transition-colors ${i === idx ? "text-ink" : "text-white/70 hover:text-white"}`}>
-                {i === idx && <motion.span layoutId="kind-thumb" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
-                <span className="relative">{o.label}</span>
-              </button>
-            ))}
+        <motion.div {...up(0.2)} style={{ y: stageY }} className="relative min-w-0">
+          {/* 3D vehicles bursting out of a cone of light: truck square-on, car and bike banking out to the sides */}
+          <div className="relative h-[420px] sm:h-[580px] -mx-6 lg:-mr-6 lg:-ml-12 xl:-mr-24 [mask-image:linear-gradient(90deg,transparent,#000_6%,#000_96%,transparent)]">
+            <VehicleTrio reduce={!!reduce} active={active} onHover={setActive}
+              onPick={(k) => router.push(stage.find((v) => v.key === k)!.href)} />
           </div>
+          <nav aria-label="Shop by vehicle" className="glass-dark relative mx-auto -mt-2 flex w-fit gap-1 rounded-full p-1">
+            {stage.map((v) => (
+              <Link key={v.key} href={v.href}
+                onMouseEnter={() => setActive(v.key)} onMouseLeave={() => setActive(null)} onFocus={() => setActive(v.key)} onBlur={() => setActive(null)}
+                className={`relative inline-flex h-10 items-center gap-2 rounded-full px-4 text-[14px] font-medium transition-colors ${active === v.key ? "text-ink" : "text-white/75 hover:text-white"}`}>
+                {active === v.key && <motion.span layoutId="kind-thumb" className="absolute inset-0 rounded-full bg-white" transition={{ type: "spring", bounce: 0.2, duration: 0.5 }} />}
+                <v.icon className="relative size-4" aria-hidden /><span className="relative">{v.label}</span>
+              </Link>
+            ))}
+          </nav>
         </motion.div>
       </div>
     </section>
