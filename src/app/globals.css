@@ -1,6 +1,10 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 
+/* The site is light-only. Vendored UI (Magic UI, Aceternity, React Bits) ships `dark:` utilities that would
+   otherwise follow the phone's dark mode and turn text white on our light glass. Only a `.dark` class enables them. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 /* Rajasthan Battery House — minimal spatial system.
    Neutral glass surfaces floating on a soft light field; the logo's red / blue / sun used sparingly as accents. */
 @theme inline {
@@ -48,7 +52,7 @@
 }
 
 * { border-color: var(--color-line); }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; color-scheme: light; }
 body {
   background: var(--color-field);
   color: var(--color-ink);
