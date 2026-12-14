@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Activity, Truck, Recycle, FileCheck2, Gauge, Sun } from "lucide-react";
 import { CtaBand, PageHero, SectionHead } from "@/components/site/ui";
 import { services } from "@/lib/data";
 import { IMG } from "@/lib/media";
 import EnergyGallery from "@/components/site/EnergyGallery";
 
-export const metadata: Metadata = { title: "Services", description: "Free battery check, doorstep fitting, old battery exchange and warranty claim help in Jaipur." };
+export const metadata: Metadata = pageMeta("/services/", "Battery fitting, exchange & check in Jaipur", "Free battery check, doorstep battery fitting, old battery exchange and warranty claim help across Jaipur.");
 
 const icons = [Activity, Truck, Recycle, FileCheck2, Gauge, Sun];
 const steps = [

@@ -6,6 +6,7 @@ import Image from "next/image";
 import { categoryPhoto } from "@/lib/media";
 import { ProductCard } from "@/components/site/ui";
 import { SHOP, categories, products, waLink } from "@/lib/data";
+import { JsonLd, OG_IMAGE, pageMeta, productLd } from "@/lib/seo";
 
 export function generateStaticParams() {
   return products.map((p) => ({ slug: p.slug }));
@@ -14,7 +15,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const p = products.find((x) => x.slug === slug);
-  return p ? { title: `${p.brand} ${p.model} (${p.capacity})`, description: `${p.brand} ${p.model}: ${p.tech}. ${p.fits}. Available in Jaipur with fitting and exchange.` } : {};
+  if (!p) return {};
+  const image = p.image ? { url: p.image, alt: `${p.brand} ${p.model}` } : OG_IMAGE;
+  return pageMeta(`/batteries/${p.slug}/`, `${p.brand} ${p.model} (${p.capacity}) in Jaipur`, `${p.brand} ${p.model}: ${p.tech}. ${p.fits}. In stock in Jaipur with doorstep fitting and old battery exchange.`, image);
 }
 
 export default async function ProductPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -28,6 +31,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 
   return (
     <main className="field pt-32">
+      <JsonLd data={productLd(p)} />
       <div className="mx-auto max-w-[1180px] px-6">
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-mute">
           <Link href="/" className="hover:text-ink">Home</Link><ChevronRight className="size-4" aria-hidden />

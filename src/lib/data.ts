@@ -211,8 +211,12 @@ export const services = [
 ];
 
 export const faqs = [
+  { q: "Where is Rajasthan Battery House in Jaipur?", a: "We are on Tonk Road, Sitapura, Jaipur (Rajasthan 302022). Call or WhatsApp +91 76270 50987 for directions, or open the map on our Contact page." },
+  { q: "Which battery brands do you sell in Jaipur?", a: "We are an authorised dealer for Amaron, Exide, Bosch, Luminous and Microtek: car, bike, inverter, lithium and truck batteries, plus home inverters." },
   { q: "Do you fit the battery at home?", a: "Yes. For inverter and car batteries in Jaipur we deliver and fit, usually the same day if the model is in stock." },
   { q: "What do I get for my old battery?", a: "Every old lead-acid battery has scrap value based on its size. We check it and take that amount off your new battery bill." },
   { q: "Are these genuine batteries with brand warranty?", a: "Yes. We sell only new, genuine Amaron, Exide, Bosch, Luminous and Microtek products with the brand's warranty card." },
+  { q: "Which inverter battery is best for a home in Jaipur?", a: "For long summer power cuts a tall tubular inverter battery (150 to 220 Ah) from Exide, Amaron, Luminous or Microtek is the usual choice. Tell us what runs during a cut and we size the battery and inverter for you." },
+  { q: "How long does a car battery last in Jaipur?", a: "Most car batteries last about 3 to 4 years, and Jaipur's summer heat can shorten that. Slow starts or a swollen case are signs it is time; bring the car in for a free battery check." },
   { q: "Why are prices not on the website?", a: "Battery prices change with lead rates and brand offers. Call or WhatsApp and we will send today's best price with exchange." },
 ];

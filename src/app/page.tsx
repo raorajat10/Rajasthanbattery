@@ -14,6 +14,7 @@ import SpotlightCard from "@/components/ui/reactbits/SpotlightCard";
 // shadcn/ui · Accordion
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/shadcn/accordion";
 import { SHOP, brands, categories, faqs, featured, products, type CategoryKey } from "@/lib/data";
+import { JsonLd, faqLd } from "@/lib/seo";
 
 const icons: Record<CategoryKey, React.ElementType> = {
   car: Car, bike: Bike, "inverter-battery": BatteryCharging, inverter: Zap, lithium: Leaf, commercial: Truck,
@@ -23,6 +24,7 @@ export default function Home() {
   const years = new Date().getFullYear() - SHOP.since;
   return (
     <main className="field">
+      <JsonLd data={faqLd} />
       <Hero />
 
       {/* brands, set in type: no logos reproduced */}

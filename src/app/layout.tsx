@@ -7,38 +7,53 @@ import QuickDock from "@/components/site/QuickDock";
 import LeadPopup from "@/components/site/LeadPopup";
 import { SearchProvider } from "@/components/site/SearchPalette";
 import { SHOP } from "@/lib/data";
-
-// Local business details for Google (search, Maps and local ads).
-const localBusiness = {
-  "@context": "https://schema.org",
-  "@type": "AutoPartsStore",
-  name: SHOP.name,
-  url: "https://www.rajasthanbatteryhouse.in",
-  telephone: "+917627050987",
-  image: "https://www.rajasthanbatteryhouse.in/logo.png",
-  foundingDate: String(SHOP.since),
-  address: { "@type": "PostalAddress", streetAddress: SHOP.street, addressLocality: "Jaipur", addressRegion: "Rajasthan", postalCode: SHOP.pin, addressCountry: "IN" },
-  hasMap: SHOP.maps,
-};
+import { JsonLd, OG_IMAGE, SITE, businessLd } from "@/lib/seo";
 
 const geist = Geist({ variable: "--font-geist", subsets: ["latin"] });
 const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 const hind = Hind({ variable: "--font-hind", weight: ["400", "500", "600"], subsets: ["latin", "devanagari"] });
 
+const DESCRIPTION =
+  "Authorised battery dealer on Tonk Road, Sitapura, Jaipur for Amaron, Exide, Bosch, Luminous and Microtek. Car, bike, inverter and lithium batteries and inverters, with doorstep fitting and old battery exchange.";
+
 export const metadata: Metadata = {
-  title: { default: "Rajasthan Battery House · Jaipur, since 2003", template: "%s · Rajasthan Battery House" },
-  description:
-    "Authorised dealer in Jaipur for Amaron, Exide, Bosch, Luminous and Microtek. Car, bike and inverter batteries, inverters and lithium, with doorstep fitting and old battery exchange.",
-  icons: { icon: "/logo.png" },
+  metadataBase: new URL(SITE),
+  title: { default: "Rajasthan Battery House · Battery shop in Jaipur since 2003", template: "%s · Rajasthan Battery House" },
+  description: DESCRIPTION,
+  applicationName: SHOP.name,
+  keywords: [
+    "battery shop Jaipur", "car battery Jaipur", "inverter battery Jaipur", "bike battery Jaipur", "Amaron dealer Jaipur",
+    "Exide dealer Jaipur", "Luminous inverter Jaipur", "Microtek inverter Jaipur", "Bosch car battery Jaipur", "battery Sitapura",
+    "battery Tonk Road Jaipur", "lithium inverter battery Jaipur", "old battery exchange Jaipur", "बैटरी शॉप जयपुर",
+  ],
+  alternates: { canonical: "/" },
+  icons: { icon: "/logo.png", apple: "/logo.png" },
+  openGraph: {
+    type: "website",
+    locale: "en_IN",
+    siteName: SHOP.name,
+    url: "/",
+    title: "Rajasthan Battery House · Battery shop in Jaipur since 2003",
+    description: DESCRIPTION,
+    images: [OG_IMAGE],
+  },
+  twitter: { card: "summary_large_image", title: "Rajasthan Battery House · Jaipur", description: DESCRIPTION, images: [OG_IMAGE.url] },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  category: "shopping",
+  other: {
+    "geo.region": "IN-RJ",
+    "geo.placename": "Sitapura, Jaipur",
+    "format-detection": "telephone=yes",
+  },
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1, themeColor: "#f3f4f7" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
+    <html lang="en-IN">
       <body className={`${geist.variable} ${mono.variable} ${hind.variable}`}>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusiness) }} />
+        <JsonLd data={businessLd} />
         <SearchProvider>
           <Nav />
           {children}

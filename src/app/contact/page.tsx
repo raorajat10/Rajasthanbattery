@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import { Clock3, MapPin, MessageCircle, Phone } from "lucide-react";
 import EnquiryForm from "@/components/site/EnquiryForm";
 import { PageHero } from "@/components/site/ui";
 import { IMG } from "@/lib/media";
 import { SHOP, waLink } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Contact", description: "Call or WhatsApp Rajasthan Battery House, Jaipur, for battery prices and doorstep fitting." };
+export const metadata: Metadata = pageMeta("/contact/", "Contact & shop location (Tonk Road, Sitapura)", "Visit Rajasthan Battery House on Tonk Road, Sitapura, Jaipur, or call / WhatsApp +91 76270 50987 for battery prices and doorstep fitting.");
 
 export default function ContactPage() {
   return (

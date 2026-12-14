@@ -1,13 +1,11 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Catalogue from "@/components/site/Catalogue";
 import { CtaBand, PageHero } from "@/components/site/ui";
 import { IMG } from "@/lib/media";
 
-export const metadata: Metadata = {
-  title: "Batteries & inverters",
-  description: "Car, bike, inverter, lithium and tractor batteries from Amaron, Exide, Bosch, Luminous and Microtek in Jaipur.",
-};
+export const metadata: Metadata = pageMeta("/batteries/", "Car, bike & inverter batteries in Jaipur", "Car, bike, inverter, lithium and tractor batteries and inverters from Amaron, Exide, Bosch, Luminous and Microtek, in stock in Jaipur.");
 
 export default function BatteriesPage() {
   return (

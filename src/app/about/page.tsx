@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Image from "next/image";
 import { CtaBand, PageHero, SectionHead } from "@/components/site/ui";
 import { SHOP } from "@/lib/data";
 import { IMG } from "@/lib/media";
 import EnergyGallery from "@/components/site/EnergyGallery";
 
-export const metadata: Metadata = { title: "About us", description: "Rajasthan Battery House, Jaipur. Selling and fitting batteries since 2003." };
+export const metadata: Metadata = pageMeta("/about/", "About us", "Rajasthan Battery House, Tonk Road, Sitapura, Jaipur: a family battery shop selling and fitting genuine batteries since 2003.");
 
 export default function AboutPage() {
   const years = new Date().getFullYear() - SHOP.since;

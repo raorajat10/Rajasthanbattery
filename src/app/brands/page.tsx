@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { pageMeta } from "@/lib/seo";
 import Link from "next/link";
 import { CtaBand, PageHero } from "@/components/site/ui";
 import { IMG } from "@/lib/media";
 import { brands, categories, products } from "@/lib/data";
 
-export const metadata: Metadata = { title: "Brands", description: "Authorised dealer in Jaipur for Amaron, Exide, Bosch, Luminous and Microtek." };
+export const metadata: Metadata = pageMeta("/brands/", "Amaron, Exide, Bosch, Luminous & Microtek dealer in Jaipur", "Authorised dealer in Jaipur for Amaron, Exide, Bosch, Luminous and Microtek batteries and inverters, with the brand's warranty card.");
 
 export default function BrandsPage() {
   return (
