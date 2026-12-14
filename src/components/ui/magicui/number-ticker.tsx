@@ -68,7 +68,9 @@ export function NumberTicker({
       )}
       {...props}
     >
-      {startValue}
+      {/* RBH: the real figure is in the static HTML (no-JS visitors, ad and search crawlers,
+          screenshots); the count-up only starts once the number scrolls into view. */}
+      {direction === "down" ? startValue : value}
     </span>
   )
 }

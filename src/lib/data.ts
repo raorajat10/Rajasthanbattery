@@ -10,8 +10,13 @@ export const SHOP = {
   phone: "+91 76270 50987",
   tel: "tel:+917627050987",
   wa: "https://wa.me/917627050987",
+  leadEmail: "rajasthanbatteryjpr@gmail.com", // website pop-up enquiries are emailed here (via formsubmit.co)
   hours: "Mon to Sat, 9:30 am to 8:30 pm · Sunday 10 am to 2 pm", // confirm with the shop
-  address: "Jaipur, Rajasthan", // replace with the full shop address
+  address: "Tonk Road, Sitapura, Jaipur, Rajasthan 302022", // add the shop/plot number when confirmed
+  street: "Tonk Road, Sitapura",
+  pin: "302022",
+  maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Rajasthan Battery House, Tonk Road, Sitapura, Jaipur"),
+  mapEmbed: "https://www.google.com/maps?q=" + encodeURIComponent("Rajasthan Battery House, Tonk Road, Sitapura, Jaipur, Rajasthan 302022") + "&output=embed",
   sister: { name: "Sarvatra Energy", url: "https://sarvatraenergy.com", text: "Rooftop solar in Jaipur, PM Surya Ghar registered vendor" },
 };
 

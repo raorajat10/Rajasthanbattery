@@ -32,7 +32,7 @@ export default function Footer() {
           <div>
             <p className="mb-4 text-[13px] font-medium text-ink">Visit or call</p>
             <a href={SHOP.tel} className="font-display text-[22px] font-semibold hover:text-blue">{SHOP.phone}</a>
-            <p className="mt-2 text-[14px] text-mute">{SHOP.address}</p>
+            <a href={SHOP.maps} target="_blank" rel="noopener" className="mt-2 block text-[14px] text-mute hover:text-blue">{SHOP.address} · Directions ↗</a>
             <p className="mt-1 text-[14px] text-mute">{SHOP.hours}</p>
           </div>
         </div>

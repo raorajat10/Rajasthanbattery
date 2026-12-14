@@ -21,16 +21,32 @@ export default function ContactPage() {
             <span className="grid size-12 place-items-center rounded-2xl bg-ink text-white"><MessageCircle aria-hidden /></span>
             <span><span className="block text-mute">WhatsApp</span><span className="font-display text-[22px] font-semibold">Chat with us</span></span>
           </a>
-          <div className="flex items-center gap-5 glass rounded-[28px] p-6">
+          <a href={SHOP.maps} target="_blank" rel="noopener" className="flex items-center gap-5 glass rounded-[28px] p-6 transition hover:bg-white">
             <span className="grid size-12 place-items-center rounded-2xl bg-ink text-white"><MapPin aria-hidden /></span>
-            <span><span className="block text-mute">Visit</span><span className="text-lg font-semibold">{SHOP.address}</span></span>
-          </div>
+            <span><span className="block text-mute">Visit the shop · Get directions ↗</span><span className="text-lg font-semibold">{SHOP.address}</span></span>
+          </a>
           <div className="flex items-center gap-5 glass rounded-[28px] p-6">
             <span className="grid size-12 place-items-center rounded-2xl bg-ink text-white"><Clock3 aria-hidden /></span>
             <span><span className="block text-mute">Hours</span><span className="text-lg font-semibold">{SHOP.hours}</span></span>
           </div>
         </div>
         <EnquiryForm />
+      </section>
+      <section className="mx-auto max-w-[1180px] px-6 pb-24">
+        <div className="glass overflow-hidden rounded-[32px] p-2">
+          <iframe
+            title={`Map: ${SHOP.name}, ${SHOP.street}, Jaipur`}
+            src={SHOP.mapEmbed}
+            className="h-[380px] w-full rounded-[26px] border-0 sm:h-[460px]"
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            allowFullScreen
+          />
+          <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
+            <p className="text-[15px]"><span className="font-semibold">{SHOP.name}</span> <span className="text-mute">· {SHOP.address}</span></p>
+            <a href={SHOP.maps} target="_blank" rel="noopener" className="inline-flex min-h-11 items-center rounded-full bg-ink px-5 text-[14px] font-medium text-white hover:bg-ink/85">Open in Google Maps</a>
+          </div>
+        </div>
       </section>
     </main>
   );
