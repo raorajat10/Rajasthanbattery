@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { ArrowRight, BatteryCharging, Building2, FileText, MessageCircle, Phone, Tag } from "lucide-react";
 // shadcn/ui · Command (cmdk) inside Dialog
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/shadcn/command";
-import { SHOP, brands, categories, products, waLink } from "@/lib/data";
+import { SHOP, brands, categories, categoryHref, products, waLink } from "@/lib/data";
 
 const Ctx = createContext<{ open: () => void }>({ open: () => {} });
 export const useSearch = () => useContext(Ctx);
@@ -74,7 +74,7 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
           <CommandSeparator />
           <CommandGroup heading="Categories">
             {categories.map((c) => (
-              <CommandItem key={c.key} value={`category ${c.name} ${c.hindi}`} onSelect={() => go(`/batteries/?cat=${c.key}`)}>
+              <CommandItem key={c.key} value={`category ${c.name} ${c.hindi}`} onSelect={() => go(categoryHref(c.key))}>
                 <Tag className="text-mute" /> {c.name} <span className="text-mute" lang="hi">{c.hindi}</span>
               </CommandItem>
             ))}

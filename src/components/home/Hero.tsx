@@ -14,9 +14,9 @@ import type { VehicleKey } from "@/components/three/VehicleTrio";
 const VehicleTrio = dynamic(() => import("@/components/three/VehicleTrio"), { ssr: false });
 
 const stage: { key: VehicleKey; label: string; icon: React.ElementType; href: string }[] = [
-  { key: "car", label: "Car", icon: Car, href: "/batteries/?cat=car" },
+  { key: "car", label: "Car", icon: Car, href: "/batteries/car/" },
   { key: "truck", label: "Truck & tractor", icon: Truck, href: "/batteries/?cat=commercial" },
-  { key: "bike", label: "Bike", icon: Bike, href: "/batteries/?cat=bike" },
+  { key: "bike", label: "Bike", icon: Bike, href: "/batteries/two-wheeler/" },
 ];
 
 const up = (d = 0) => ({ initial: { opacity: 0, y: 24, filter: "blur(8px)" }, animate: { opacity: 1, y: 0, filter: "blur(0px)" }, transition: { duration: 0.9, delay: d, ease: [0.22, 1, 0.36, 1] as const } });

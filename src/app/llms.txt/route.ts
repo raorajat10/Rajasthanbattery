@@ -1,5 +1,5 @@
 // /llms.txt: a plain summary of the shop for AI assistants (generative engine optimisation).
-import { SHOP, brands, categories, faqs, products, services } from "@/lib/data";
+import { SHOP, brands, categories, faqs, landings, products, services } from "@/lib/data";
 import { abs } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -34,6 +34,7 @@ ${faqs.map((f) => `### ${f.q}\n${f.a}`).join("\n\n")}
 ## Pages
 - [Home](${abs("/")})
 - [All batteries and inverters](${abs("/batteries/")})
+${Object.values(landings).map((l) => `- [${l.title}](${abs(l.path)})`).join("\n")}
 - [Brands](${abs("/brands/")})
 - [Services](${abs("/services/")})
 - [About](${abs("/about/")})

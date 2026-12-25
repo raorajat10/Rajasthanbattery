@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { products } from "@/lib/data";
+import { landings, products } from "@/lib/data";
 import { abs } from "@/lib/seo";
 
 export const dynamic = "force-static";
@@ -9,6 +9,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const pages: [string, number, MetadataRoute.Sitemap[number]["changeFrequency"]][] = [
     ["/", 1, "weekly"],
     ["/batteries/", 0.9, "weekly"],
+    ...Object.values(landings).map((l): [string, number, "weekly"] => [l.path, 0.9, "weekly"]),
     ["/contact/", 0.9, "monthly"],
     ["/services/", 0.8, "monthly"],
     ["/brands/", 0.7, "monthly"],

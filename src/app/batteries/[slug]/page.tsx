@@ -5,7 +5,7 @@ import { Check, ChevronRight, MessageCircle, Phone, Recycle, ShieldCheck, Truck 
 import Image from "next/image";
 import { categoryPhoto } from "@/lib/media";
 import { ProductCard } from "@/components/site/ui";
-import { SHOP, categories, products, waLink } from "@/lib/data";
+import { SHOP, categories, categoryHref, products, waLink } from "@/lib/data";
 import { JsonLd, OG_IMAGE, pageMeta, productLd } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -36,7 +36,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1 text-sm text-mute">
           <Link href="/" className="hover:text-ink">Home</Link><ChevronRight className="size-4" aria-hidden />
           <Link href="/batteries/" className="hover:text-ink">Batteries</Link><ChevronRight className="size-4" aria-hidden />
-          <Link href={`/batteries/?cat=${p.category}`} className="hover:text-ink">{cat.name}</Link><ChevronRight className="size-4" aria-hidden />
+          <Link href={categoryHref(p.category)} className="hover:text-ink">{cat.name}</Link><ChevronRight className="size-4" aria-hidden />
           <span className="text-ink" aria-current="page">{p.model}</span>
         </nav>
 

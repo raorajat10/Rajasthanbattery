@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { SHOP, categories } from "@/lib/data";
+import { SHOP, categories, categoryHref } from "@/lib/data";
 
 export default function Footer() {
   return (
@@ -16,7 +16,7 @@ export default function Footer() {
           <nav aria-label="Shop">
             <p className="mb-4 text-[13px] font-medium text-ink">Shop</p>
             <ul className="grid gap-2.5 text-[14px] text-mute">
-              {categories.map((c) => <li key={c.key}><Link className="hover:text-ink" href={`/batteries/?cat=${c.key}`}>{c.name}</Link></li>)}
+              {categories.map((c) => <li key={c.key}><Link className="hover:text-ink" href={categoryHref(c.key)}>{c.name}</Link></li>)}
             </ul>
           </nav>
           <nav aria-label="Company">
@@ -33,7 +33,7 @@ export default function Footer() {
             <p className="mb-4 text-[13px] font-medium text-ink">Visit or call</p>
             <a href={SHOP.tel} className="font-display text-[22px] font-semibold hover:text-blue">{SHOP.phone}</a>
             <a href={SHOP.maps} target="_blank" rel="noopener" className="mt-2 block text-[14px] text-mute hover:text-blue">{SHOP.address} · Directions ↗</a>
-            <p className="mt-1 text-[14px] text-mute">{SHOP.hours}</p>
+            <p className="mt-1 text-[14px] text-mute">Open {SHOP.hours}</p>
           </div>
         </div>
         <div className="mt-12 flex flex-wrap justify-between gap-3 border-t pt-6 text-[12px] text-mute">

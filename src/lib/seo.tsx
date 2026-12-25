@@ -20,7 +20,7 @@ export function pageMeta(path: string, title: string, description: string, image
 
 const ORG_ID = `${SITE}/#business`;
 
-/** The shop as a local business. Opening hours are left out until the shop confirms them (see SHOP.hours). */
+/** The shop as a local business. Opening hours match the Google Business Profile (see SHOP.hours). */
 export const businessLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -39,6 +39,12 @@ export const businessLd = {
       foundingDate: String(SHOP.since),
       address: { "@type": "PostalAddress", streetAddress: SHOP.street, addressLocality: "Jaipur", addressRegion: "Rajasthan", postalCode: SHOP.pin, addressCountry: "IN" },
       hasMap: SHOP.maps,
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+        opens: "10:00",
+        closes: "20:00",
+      },
       areaServed: { "@type": "City", name: "Jaipur" },
       brand: brands.map((b) => ({ "@type": "Brand", name: b.name })),
       knowsAbout: categories.map((c) => c.name),

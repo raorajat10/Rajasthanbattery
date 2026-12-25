@@ -35,13 +35,13 @@ export function SectionHead({ eyebrow, title, text, light }: { eyebrow: string; 
   );
 }
 
-export function PageHero({ eyebrow, title, text, photo, children }: { eyebrow: string; title: string; text: string; photo?: Photo; children?: React.ReactNode }) {
+export function PageHero({ eyebrow, title, text, photo, compact = false, children }: { eyebrow: string; title: string; text: string; photo?: Photo; compact?: boolean; children?: React.ReactNode }) {
   return (
-    <section className="field relative overflow-hidden pt-40 pb-16">
+    <section className={`field relative overflow-hidden pb-16 ${compact ? "pt-28 sm:pt-36" : "pt-40"}`}>
       <div className="dot-grid pointer-events-none absolute inset-0" aria-hidden />
       <div className="relative mx-auto grid max-w-[1180px] gap-6 px-6">
         <Eyebrow>{eyebrow}</Eyebrow>
-        <h1 className="font-display max-w-[18ch] text-[clamp(40px,6vw,84px)] leading-[.98] font-semibold text-balance">{title}</h1>
+        <h1 className={`font-display font-semibold text-balance ${compact ? "max-w-[24ch] text-[clamp(32px,5vw,64px)] leading-[1.04]" : "max-w-[18ch] text-[clamp(40px,6vw,84px)] leading-[.98]"}`}>{title}</h1>
         <p className="max-w-[54ch] text-lg leading-relaxed text-mute">{text}</p>
         {children}
       </div>
@@ -92,8 +92,9 @@ export function ProductCard({ p, beam = false }: { p: Product; beam?: boolean })
             <h3 className="font-display mt-0.5 text-[20px] font-semibold tracking-tight">{p.model}</h3>
             <div className="mt-3 flex items-center justify-between text-[13px]">
               <span className="text-mute">{p.capacity}</span>
-              <span className="rounded-full bg-ink/[.05] px-2.5 py-1 font-medium text-ink/70">{p.warranty}</span>
+              <span className="rounded-full bg-ink/[.05] px-2.5 py-1 font-medium text-ink/70"><span className="sr-only">Warranty: </span>{p.warranty}</span>
             </div>
+            <p className="mt-3 text-[15px] font-semibold">Call for today&apos;s price</p>
           </CardItem>
         </Link>
       </CardBody>

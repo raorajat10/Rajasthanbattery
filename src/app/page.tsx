@@ -13,7 +13,7 @@ import { NumberTicker } from "@/components/ui/magicui/number-ticker";
 import SpotlightCard from "@/components/ui/reactbits/SpotlightCard";
 // shadcn/ui · Accordion
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/shadcn/accordion";
-import { SHOP, brands, categories, faqs, featured, products, type CategoryKey } from "@/lib/data";
+import { SHOP, brands, categories, categoryHref, faqs, featured, products, type CategoryKey } from "@/lib/data";
 import { JsonLd, faqLd } from "@/lib/seo";
 
 const icons: Record<CategoryKey, React.ElementType> = {
@@ -45,7 +45,7 @@ export default function Home() {
             const Icon = icons[c.key];
             const count = products.filter((p) => p.category === c.key).length;
             return (
-              <Link key={c.key} href={`/batteries/?cat=${c.key}`} className="group block rounded-3xl">
+              <Link key={c.key} href={categoryHref(c.key)} className="group block rounded-3xl">
                 <SpotlightCard theme="light" spotlightColor="#1f4fa8" intensity={0.5} borderGlow={0.8} className="h-full p-2 transition-transform duration-300 group-hover:-translate-y-0.5">
                   <div className="relative h-44 overflow-hidden rounded-[20px] bg-navy">
                     <Image src={categoryPhoto[c.key].sm} alt={categoryPhoto[c.key].alt} fill sizes="(min-width:1024px) 380px, (min-width:640px) 50vw, 100vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.07]" style={{ objectPosition: categoryPhoto[c.key].pos }} />

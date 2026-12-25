@@ -11,12 +11,12 @@ export const SHOP = {
   tel: "tel:+917627050987",
   wa: "https://wa.me/917627050987",
   leadEmail: "rajasthanbatteryjpr@gmail.com", // website pop-up enquiries are emailed here (via formsubmit.co)
-  hours: "Mon to Sat, 9:30 am to 8:30 pm · Sunday 10 am to 2 pm", // confirm with the shop
-  address: "Tonk Road, Sitapura, Jaipur, Rajasthan 302022", // add the shop/plot number when confirmed
-  street: "Tonk Road, Sitapura",
-  pin: "302022",
+  hours: "every day, 10 am to 8 pm", // from the Google Business Profile, 2026-12-25; keep seo.tsx in step
+  address: "Main Tonk Road, India Gate, Sitapura, Sanganer, Jaipur, Rajasthan 302033", // same as the Google Business Profile
+  street: "Main Tonk Road, India Gate, Sitapura, Sanganer",
+  pin: "302033",
   maps: "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Rajasthan Battery House, Tonk Road, Sitapura, Jaipur"),
-  mapEmbed: "https://www.google.com/maps?q=" + encodeURIComponent("Rajasthan Battery House, Tonk Road, Sitapura, Jaipur, Rajasthan 302022") + "&output=embed",
+  mapEmbed: "https://www.google.com/maps?q=" + encodeURIComponent("Rajasthan Battery House, Tonk Road, Sitapura, Jaipur, Rajasthan 302033") + "&output=embed",
   sister: { name: "Sarvatra Energy", url: "https://sarvatraenergy.com", text: "Rooftop solar in Jaipur, PM Surya Ghar registered vendor" },
 };
 
@@ -32,6 +32,39 @@ export const categories: { key: CategoryKey; name: string; hindi: string; blurb:
   { key: "lithium", name: "Lithium", hindi: "लिथियम", blurb: "Zero-maintenance lithium inverter systems: faster charging, no water top-up." },
   { key: "commercial", name: "Truck & tractor", hindi: "ट्रक / ट्रैक्टर", blurb: "Heavy-duty batteries for trucks, buses, tractors and gensets." },
 ];
+
+/** Category pages with their own URL, H1 and server-rendered products (Google Ads land here). */
+export type Landing = { path: string; categories: CategoryKey[]; h1: string; title: string; description: string; text: string; msg: string };
+
+export const landings: Record<"car" | "bike" | "inverter", Landing> = {
+  car: {
+    path: "/batteries/car/", categories: ["car"],
+    h1: "Car Battery Shop Near You – Sitapura, Jaipur",
+    title: "Car battery shop in Sitapura, Jaipur",
+    description: "Car and SUV batteries from Amaron, Exide and Bosch on Tonk Road, Sitapura, Jaipur. Brand warranty, doorstep fitting and old battery exchange.",
+    text: "Amaron, Exide and Bosch batteries for hatchbacks, sedans, SUVs and diesels. Doorstep fitting in Jaipur, and your old battery's value comes off the bill.",
+    msg: "Namaste, I need a car battery. Please share today's price with exchange.",
+  },
+  bike: {
+    path: "/batteries/two-wheeler/", categories: ["bike"],
+    h1: "Bike & Scooty Battery Shop Near You – Sitapura, Jaipur",
+    title: "Bike & scooty battery shop in Sitapura, Jaipur",
+    description: "Bike and scooty batteries from Exide and Amaron on Tonk Road, Sitapura, Jaipur. Maintenance-free, with brand warranty and old battery exchange.",
+    text: "Exide and Amaron batteries for Activa, Jupiter, Splendor, Pulsar, Royal Enfield and more. Maintenance-free, with the brand's warranty card.",
+    msg: "Namaste, I need a bike/scooty battery. Please share today's price with exchange.",
+  },
+  inverter: {
+    path: "/batteries/inverter/", categories: ["inverter-battery", "inverter", "lithium"],
+    h1: "Inverter & Inverter Battery Shop Near You – Sitapura, Jaipur",
+    title: "Inverter & inverter battery shop in Sitapura, Jaipur",
+    description: "Home inverters and tall tubular inverter batteries from Luminous, Exide, Amaron and Microtek on Tonk Road, Sitapura, Jaipur, with doorstep fitting.",
+    text: "Tall tubular batteries, home inverters and lithium systems from Luminous, Exide, Amaron and Microtek. Tell us what runs in a power cut and we size it for you.",
+    msg: "Namaste, I need an inverter / inverter battery. Please share today's price with exchange.",
+  },
+};
+
+/** Best page for a category: its own page if it has one, else the filtered catalogue. */
+export const categoryHref = (k: CategoryKey) => Object.values(landings).find((l) => l.categories[0] === k || (k === "inverter" && l.categories.includes(k)))?.path ?? `/batteries/?cat=${k}`;
 
 export type Brand = "Amaron" | "Exide" | "Bosch" | "Luminous" | "Microtek";
 
@@ -211,7 +244,7 @@ export const services = [
 ];
 
 export const faqs = [
-  { q: "Where is Rajasthan Battery House in Jaipur?", a: "We are on Tonk Road, Sitapura, Jaipur (Rajasthan 302022). Call or WhatsApp +91 76270 50987 for directions, or open the map on our Contact page." },
+  { q: "Where is Rajasthan Battery House in Jaipur?", a: "We are on Main Tonk Road, India Gate, Sitapura, Sanganer, Jaipur (Rajasthan 302033). Call or WhatsApp +91 76270 50987 for directions, or open the map on our Contact page." },
   { q: "Which battery brands do you sell in Jaipur?", a: "We are an authorised dealer for Amaron, Exide, Bosch, Luminous and Microtek: car, bike, inverter, lithium and truck batteries, plus home inverters." },
   { q: "Do you fit the battery at home?", a: "Yes. For inverter and car batteries in Jaipur we deliver and fit, usually the same day if the model is in stock." },
   { q: "What do I get for my old battery?", a: "Every old lead-acid battery has scrap value based on its size. We check it and take that amount off your new battery bill." },
