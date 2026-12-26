@@ -5,6 +5,7 @@ import { ArrowRight, BatteryCharging, Building2, FileText, MessageCircle, Phone,
 // shadcn/ui · Command (cmdk) inside Dialog
 import { CommandDialog, CommandEmpty, CommandGroup, CommandInput, CommandItem, CommandList, CommandSeparator, CommandShortcut } from "@/components/ui/shadcn/command";
 import { SHOP, brands, categories, categoryHref, products, waLink } from "@/lib/data";
+import { trackHref } from "@/lib/track";
 
 const Ctx = createContext<{ open: () => void }>({ open: () => {} });
 export const useSearch = () => useContext(Ctx);
@@ -26,6 +27,7 @@ export function SearchProvider({ children }: { children: React.ReactNode }) {
 
   const go = useCallback((href: string) => {
     setOpen(false);
+    trackHref(href);
     if (href.startsWith("http") || href.startsWith("tel:")) window.open(href, href.startsWith("tel:") ? "_self" : "_blank");
     else router.push(href);
   }, [router]);

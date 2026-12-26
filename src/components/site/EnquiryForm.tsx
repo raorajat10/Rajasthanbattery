@@ -2,6 +2,7 @@
 import { useState } from "react";
 import { Send } from "lucide-react";
 import { categories, waLink } from "@/lib/data";
+import { trackWhatsApp } from "@/lib/track";
 
 /* Static site: the form composes a WhatsApp message instead of posting to a server. */
 export default function EnquiryForm() {
@@ -12,7 +13,7 @@ export default function EnquiryForm() {
   return (
     <form
       className="grid gap-5 glass rounded-[32px] p-8"
-      onSubmit={(e) => { e.preventDefault(); window.open(waLink(msg), "_blank", "noopener"); }}
+      onSubmit={(e) => { e.preventDefault(); trackWhatsApp(); window.open(waLink(msg), "_blank", "noopener"); }}
     >
       <h2 className="font-display text-3xl font-semibold">Get a quote on WhatsApp</h2>
       <div className="grid gap-5 sm:grid-cols-2">

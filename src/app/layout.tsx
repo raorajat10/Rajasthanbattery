@@ -4,6 +4,7 @@ import "./globals.css";
 import Nav from "@/components/site/Nav";
 import Footer from "@/components/site/Footer";
 import QuickDock from "@/components/site/QuickDock";
+import GoogleAds from "@/components/site/GoogleAds";
 import LeadPopup from "@/components/site/LeadPopup";
 import { SearchProvider } from "@/components/site/SearchPalette";
 import { SHOP } from "@/lib/data";
@@ -53,6 +54,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="en-IN">
       <body className={`${geist.variable} ${mono.variable} ${hind.variable}`}>
+        <GoogleAds />
         <JsonLd data={businessLd} />
         <SearchProvider>
           <Nav />

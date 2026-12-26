@@ -11,6 +11,7 @@ import { CardBody, CardContainer, CardItem } from "@/components/ui/aceternity/3d
 import { ShimmerButton } from "@/components/ui/magicui/shimmer-button";
 import { BorderBeam } from "@/components/ui/magicui/border-beam";
 import { SHOP, categories, waLink, type Product } from "@/lib/data";
+import { trackHref } from "@/lib/track";
 
 export function Eyebrow({ children, light }: { children: React.ReactNode; light?: boolean }) {
   return (
@@ -108,7 +109,11 @@ export function PrimaryButton({ href, children, className = "" }: { href: string
   const external = href.startsWith("http") || href.startsWith("tel:");
   return (
     <ShimmerButton
-      onClick={() => (external ? window.open(href, href.startsWith("tel:") ? "_self" : "_blank", "noopener") : router.push(href))}
+      onClick={() => {
+        trackHref(href);
+        if (external) window.open(href, href.startsWith("tel:") ? "_self" : "_blank", "noopener");
+        else router.push(href);
+      }}
       background="#0b0d12"
       shimmerColor="#f7b500"
       shimmerDuration="2.6s"
